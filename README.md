@@ -44,5 +44,36 @@ Gradle mendukung build automation untuk banyak teknologi, seperti :
 - C++
 - Swift
 
+--- 
+
+# Struktur Project
+## Struktur Project
+# Project Structure
+```
+pzn-belajar-gradle/
+├── gradle # folder yang berisikan versi gradle nya
+│   └── wrapper
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties # versi gradle tersimpan yang nantinya tidak usah download gradle manual
+├── src # folder untuk menyimpan semua project
+│   ├── main # untuk menyimpan source code utama
+│   │   ├── kotlin # folder untuk menyimpan file kotlin
+│   │   │   └── pzn
+│   │   │       └── belajar
+│   │   │           └── gradle
+│   │   └── resources # folder untuk menyimpan bukan file kode program, contoh asset gambar, dll
+│   └── test # untuk menyimpan source code/file-file unit test
+│       ├── kotlin # folder untuk menyimpan file kotlin unit test
+│       │   └── pzn
+│       │       └── belajar
+│       │           └── gradle
+│       └── resources # folder untuk menyimpan asset gambar, dll untuk unit test.
+├── build.gradle.kts # build script gradle project ini
+├── gradlew
+├── gradlew.bat
+├── README.md
+└── settings.gradle.kts
+```
+
 
 
