@@ -75,5 +75,40 @@ pzn-belajar-gradle/
 └── settings.gradle.kts
 ```
 
+---
 
 
+# Gradle Task
+## Task
+- Perintah-perintah di gradle itu berbasis tasks
+- Kita bisa menjalankan task di gradle dengan menggunakan perintah : gradle  namatask
+- Jika kita ingin melihat daftar task yang tersedia di gradle, kita bisa menggunakan perintah : 
+```
+gradle tasks --all # untuk lihat semua task/command gradle
+gradle compileKotlin # untuk compile kode kotlin
+```
+
+## Membuat Tasks
+- Gradle menggunakan kotlin sebagai DSL 
+- Oleh karena itu, kita juga bisa membuat task menggunakan bahasa kotlin
+- Kita cukup menambahkan task yang kita inginkan di file build.gradle.kts
+
+## Kode : Membuat Kotlin
+```kotlin
+tasks.register("hellobob") {
+    doFirst{
+        println("Hello")
+    }
+    doLast{
+        println("Resbob")
+    }
+}
+```
+
+```
+gradle hellobob # menjalankan task yang di buat
+```
+
+contoh di file :
+- [src\main\kotlin\pzn\belajar\gradle\App.kt](src\main\kotlin\pzn\belajar\gradle\App.kt)
+- [build.gradle.kts](build.gradle.kts)

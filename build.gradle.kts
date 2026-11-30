@@ -36,3 +36,13 @@ application {
     // Define the main class for the application.
     mainClassName = "pzn.belajar.gradle.AppKt"
 }
+
+
+tasks.register("hellobob") {
+    doFirst{
+        println("Hello")
+    }
+    doLast{
+        println("Resbob")
+    }
+}
