@@ -231,5 +231,25 @@ gradle build # untuk download dependencies yang sudah di tambahkan
 
 contoh di file :
 - [build.gradle.kts](build.gradle.kts)
+- [src\main\kotlin\pzn\belajar\gradle\App.kt](src\main\kotlin\pzn\belajar\gradle\App.kt)
 
 ---
+
+
+# Membuat Distribution File
+## Membuat Distribution File
+- Hal terakhir yang akan kita lakukan setelah aplikasi kita selesai adalah membuat distribution file
+- Distribution file ini yang nanti akan kita distribusikan untuk di install di komputer client atau server misalnya
+
+## Membuat Distribution File
+```
+gradle distTar
+gradle distZip
+```
+- Hasil distribution file bisa kita lihat di direktori build/distributions
+- isinya setelah di extract adalah script untuk running aplikasi dan sekumpulan library
+
+contoh di folder :
+- [build\distributions](build\distributions)
+
+--- 

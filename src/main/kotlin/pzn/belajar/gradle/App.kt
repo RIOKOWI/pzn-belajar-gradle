@@ -3,6 +3,8 @@
  */
 package pzn.belajar.gradle
 
+import com.google.gson.Gson
+
 class App {
     val greeting: String
         get() {
@@ -14,4 +16,6 @@ fun main(args: Array<String>) {
     println(App().greeting)
 
     println("belajar kotlin")
+
+    val gson = Gson()
 }
