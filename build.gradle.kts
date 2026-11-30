@@ -46,3 +46,14 @@ tasks.register("hellobob") {
         println("Resbob")
     }
 }
+
+tasks.register("author"){
+    val author: String by project
+    val email: String by project
+    doFirst {
+        println(author)
+    }
+    doLast {
+        println(email)
+    }
+}

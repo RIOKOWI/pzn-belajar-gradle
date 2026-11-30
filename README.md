@@ -112,3 +112,40 @@ gradle hellobob # menjalankan task yang di buat
 contoh di file :
 - [src\main\kotlin\pzn\belajar\gradle\App.kt](src\main\kotlin\pzn\belajar\gradle\App.kt)
 - [build.gradle.kts](build.gradle.kts)
+
+---
+
+# Gradle Properties
+## Gradle Properties
+- Gradle mendukung konfigurasi menggunakan file gradle.properties
+- Secara otomatis kita bisa mengambil data konfigurasi dari gradle.properties
+
+
+## Kode : Gradle Properties
+```kotlin
+author=Rio Achyar
+email=resbuy69@gmail.com
+```
+
+## Kode : Menggunakan Gradle Properties
+```kotlin
+tasks.register("author"){
+    val author: String by project
+    val email: String by project
+    doFirst {
+        println(author)
+    }
+    doLast {
+        println(email)
+    }
+}
+```
+
+*note: properties ini nilai untuk project bukan aplikasi, cuma sebatas nentuin versi app dan nama app
+
+contoh di file :
+- [gradle.properties](gradle.properties)
+- [build.gradle.kts](build.gradle.kts)
+
+
+---
