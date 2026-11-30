@@ -16,6 +16,8 @@ repositories {
     // Use jcenter for resolving dependencies.
     // You can declare any Maven/Ivy/file repository here.
     jcenter()
+    mavenCentral()
+    google()
 }
 
 dependencies {
@@ -30,6 +32,9 @@ dependencies {
 
     // Use the Kotlin JUnit integration.
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
+
+    // gson
+    implementation("com.google.code.gson:gson:2.10.1")
 }
 
 application {

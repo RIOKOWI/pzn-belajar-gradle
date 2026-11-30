@@ -169,3 +169,67 @@ gradle test
 *note: pastikan tidak ada error code saat di compile
 
 ---
+
+
+# Dependency Management
+## Dependency Management
+- Proyek  aplikasi jarang sekali berdiri sendiri, biasanya membutuhkan dukungan dari pihak lain, seperti tool atau library
+- Tanpa build tool seperti Gradle, untuk menambahkan library dari luar, kita harus melakukannya secara manual
+- Gradle mendukung dependency management, dimana kita tidak perlu me-manage secara manual proses penambahkan dependency (tool atau library) ke dalam proyek aplikasi kita
+
+## Dependency Management
+[https://docs.google.com/presentation/d/1zyf2vwa3Lzk-5ydJ6nOXtyEw4B8IXjc5Ia3bz-4F-QI/edit?slide=id.g8d79805457_0_79#slide=id.g8d79805457_0_79](https://docs.google.com/presentation/d/1zyf2vwa3Lzk-5ydJ6nOXtyEw4B8IXjc5Ia3bz-4F-QI/edit?slide=id.g8d79805457_0_79#slide=id.g8d79805457_0_79)
+
+## Repository
+[https://docs.google.com/presentation/d/1zyf2vwa3Lzk-5ydJ6nOXtyEw4B8IXjc5Ia3bz-4F-QI/edit?slide=id.g8d79805457_0_85#slide=id.g8d79805457_0_85](https://docs.google.com/presentation/d/1zyf2vwa3Lzk-5ydJ6nOXtyEw4B8IXjc5Ia3bz-4F-QI/edit?slide=id.g8d79805457_0_85#slide=id.g8d79805457_0_85)
+
+
+## Kode : Menambah Repository
+```kotlin
+repositories {
+    // Use jcenter for resolving dependencies.
+    // You can declare any Maven/Ivy/file repository here.
+    jcenter()
+    mavenCentral()
+    google()
+}
+```
+
+## Dependency Configuration
+Secara garis besar ada 2 jenis configuration untuk dependency di Gradle (sebenarnya masih banyak, cuma yang biasa digunakan ada 2)
+- implementation, adalah dependency yang digunakan oleh kode program kita
+- testImplementation, adalah dependency yang digunakan oleh  kode unit test kita
+
+## Kode : Menambah Dependency
+```kotlin
+dependencies {
+    // Align versions of all Kotlin components
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom"))
+
+    // Use the Kotlin JDK 8 standard library.
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+
+    // Use the Kotlin test library.
+    testImplementation("org.jetbrains.kotlin:kotlin-test")
+
+    // Use the Kotlin JUnit integration.
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
+
+    // gson
+    implementation("com.google.code.gson:gson:2.10.1")
+}
+```
+
+```
+gradle build # untuk download dependencies yang sudah di tambahkan
+```
+
+## Mencari Dependency
+- [https://search.maven.org/](https://search.maven.org/)
+- [https://mvnrepository.com/](https://mvnrepository.com/)
+
+
+contoh di file :
+- [build.gradle.kts](build.gradle.kts)
+
+---
