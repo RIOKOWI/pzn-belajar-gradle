@@ -149,3 +149,23 @@ contoh di file :
 
 
 ---
+
+
+# Build Project
+## Build Project
+- Saat kita membuat project biasanya akan ada 2 jenis kode yang kita buat, kode program nya, dan kode testing nya
+- Gradle mendukung kedua hal ini
+
+## Menjalankan Kompilasi Program
+```
+gradle classes
+```
+
+## Menjalankan Unit Test
+```
+gradle test
+```
+
+*note: pastikan tidak ada error code saat di compile
+
+---
