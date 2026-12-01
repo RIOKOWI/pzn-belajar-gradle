@@ -16,6 +16,8 @@ repositories {
     // Use jcenter for resolving dependencies.
     // You can declare any Maven/Ivy/file repository here.
     jcenter()
+    mavenCentral()
+    google()
 }
 
 dependencies {
@@ -30,9 +32,38 @@ dependencies {
 
     // Use the Kotlin JUnit integration.
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
+
+    // gson
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // add modules
+    implementation(project(":belajar-gradle-util"))
+    implementation(project(":belajar-gradle-model"))
+
 }
 
 application {
     // Define the main class for the application.
     mainClassName = "pzn.belajar.gradle.AppKt"
+}
+
+
+tasks.register("hellobob") {
+    doFirst{
+        println("Hello")
+    }
+    doLast{
+        println("Resbob")
+    }
+}
+
+tasks.register("author"){
+    val author: String by project // membuat val yang berisi string dari gradle properties
+    val email: String by project // membuat val yang berisi string dari gradle properties
+    doFirst {
+        println(author) // tampilkan isi dari variabel
+    }
+    doLast {
+        println(email) // tampilkan isi dari variabel
+    }
 }

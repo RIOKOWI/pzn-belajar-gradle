@@ -3,6 +3,11 @@
  */
 package pzn.belajar.gradle
 
+import belajar.gradle.model.Product
+import belajar.gradle.util.StringUtil
+import com.google.gson.Gson
+
+
 class App {
     val greeting: String
         get() {
@@ -12,4 +17,11 @@ class App {
 
 fun main(args: Array<String>) {
     println(App().greeting)
+
+    println("belajar kotlin")
+
+    val gson = Gson()
+    
+    val product = Product("1", "rio") // call class Product dan isi parameter nya
+    println(StringUtil.toUpper(product.name)) // panggil util untuk mengubah isi dari parameter name ke upper case
 }
