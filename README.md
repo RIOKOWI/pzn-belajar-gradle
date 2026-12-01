@@ -72,7 +72,7 @@ pzn-belajar-gradle/
 ├── gradlew
 ├── gradlew.bat
 ├── README.md
-└── settings.gradle.kts
+└── settings.gradle.kts # menambah module baru
 ```
 
 ---
@@ -130,13 +130,13 @@ email=resbuy69@gmail.com
 ## Kode : Menggunakan Gradle Properties
 ```kotlin
 tasks.register("author"){
-    val author: String by project
-    val email: String by project
+    val author: String by project // membuat val yang berisi string dari gradle properties
+    val email: String by project // membuat val yang berisi string dari gradle properties
     doFirst {
-        println(author)
+        println(author) // tampilkan isi dari variabel
     }
     doLast {
-        println(email)
+        println(email) // tampilkan isi dari variabel
     }
 }
 ```
@@ -221,6 +221,8 @@ dependencies {
 ```
 
 ```
+pkg:maven/com.google.code.gson/gson@2.15.0 # full package url yang di dapat
+com.google.code.gson/gson@2.15.0 # ini yang di masukin depedecies, agar bisa di build
 gradle build # untuk download dependencies yang sudah di tambahkan
 ```
 
@@ -249,7 +251,120 @@ gradle distZip
 - Hasil distribution file bisa kita lihat di direktori build/distributions
 - isinya setelah di extract adalah script untuk running aplikasi dan sekumpulan library
 
+```
+PS C:\Users\owi\pzn-belajar-gradle> cd build\distributions 
+PS C:\Users\owi\pzn-belajar-gradle\build\distributions> tar -xf pzn-belajar-gradle.zip # extract distribution file
+PS C:\Users\owi\pzn-belajar-gradle> cd build\distributions\pzn-belajar-gradle
+PS C:\Users\owi\pzn-belajar-gradle\build\distributions\pzn-belajar-gradle> ./bin/pzn-belajar-gradle # run distribution file
+Hello world.       
+belajar kotlin
+```
+
 contoh di folder :
 - [build\distributions](build\distributions)
 
 --- 
+
+
+# Multi Module Project
+## Multi Module Project
+- Saat aplikasi kita sudah sangat besar, kadang ada baiknya kita buat aplikasi dalam bentuk modular
+- Misal kita pisahkan module model, controller, view, service, repository, dan lain-lain
+- Untungnya, Gradle mendukung pembuatan project multi module
+
+## Membuat Module Baru
+- Untuk membuat module baru, di dalam project yang sudah ada, kita hanya tinggal membuat folder baru, lalu buat gradle project baru menggunakan perintah gradle init
+- dalam bentuk library bukan application
+
+```
+C:\Users\owi\pzn-belajar-gradle\belajar-gradle-model>gradle init
+Starting a Gradle Daemon, 2 incompatible and 1 stopped Daemons could not be reused, use --status for details
+
+Select type of project to generate:
+  1: basic
+  2: application
+  3: library
+  4: Gradle plugin
+Enter selection (default: basic) [1..4] 3
+
+Select implementation language:
+  1: C++
+  2: Groovy
+  3: Java
+  4: Kotlin
+  5: Scala
+  6: Swift
+Enter selection (default: Java) [1..6] 4
+
+Select build script DSL:
+  1: Groovy
+  2: Kotlin
+Enter selection (default: Kotlin) [1..2] 2
+
+Project name (default: belajar-gradle-model):
+Source package (default: belajar.gradle.model):
+
+BUILD SUCCESSFUL in 50s
+2 actionable tasks: 2 executed
+C:\Users\owi\pzn-belajar-gradle\belajar-gradle-model>cd ..
+
+C:\Users\owi\pzn-belajar-gradle>cd belajar-gradle-util
+
+C:\Users\owi\pzn-belajar-gradle\belajar-gradle-util>gradle init
+
+Select type of project to generate:
+  1: basic
+  2: application
+  3: library
+  4: Gradle plugin
+Enter selection (default: basic) [1..4] 3
+
+Select implementation language:
+  1: C++
+  2: Groovy
+  3: Java
+  4: Kotlin
+  5: Scala
+  6: Swift
+Enter selection (default: Java) [1..6] 4
+
+Select build script DSL:
+  1: Groovy
+  2: Kotlin
+Enter selection (default: Kotlin) [1..2] 2
+
+Project name (default: belajar-gradle-util):
+Source package (default: belajar.gradle.util):
+
+BUILD SUCCESSFUL in 27s
+2 actionable tasks: 2 executed
+C:\Users\owi\pzn-belajar-gradle\belajar-gradle-util>
+```
+
+## Menambahkan Modul ke Project Utama
+```kotlin
+rootProject.name = "pzn-belajar-gradle"
+
+include("belajar-gradle-model")
+include("belajar-gradle-util")
+```
+
+## Menambahkan Modul ke Dependency
+```kotlin
+
+```
+
+## Menjalankan Task untuk Modul
+- Untuk menjalankan task spesifik untuk module tertentu, kita bisa menambahkan nama module diikuti dengan :namatasks, misal :
+```
+gradle namamodule:nama-task
+```
+
+contoh di file :
+[belajar-gradle-model](belajar-gradle-model)
+[belajar-gradle-util](belajar-gradle-util)
+[settings.gradle.kts](settings.gradle.kts)
+
+
+
+

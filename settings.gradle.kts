@@ -8,3 +8,6 @@
  */
 
 rootProject.name = "pzn-belajar-gradle"
+
+include("belajar-gradle-model")
+include("belajar-gradle-util")

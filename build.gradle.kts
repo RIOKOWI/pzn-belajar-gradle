@@ -53,12 +53,12 @@ tasks.register("hellobob") {
 }
 
 tasks.register("author"){
-    val author: String by project
-    val email: String by project
+    val author: String by project // membuat val yang berisi string dari gradle properties
+    val email: String by project // membuat val yang berisi string dari gradle properties
     doFirst {
-        println(author)
+        println(author) // tampilkan isi dari variabel
     }
     doLast {
-        println(email)
+        println(email) // tampilkan isi dari variabel
     }
 }
