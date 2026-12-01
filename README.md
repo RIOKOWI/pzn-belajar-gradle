@@ -351,7 +351,9 @@ include("belajar-gradle-util")
 
 ## Menambahkan Modul ke Dependency
 ```kotlin
-
+// add modules
+    implementation(project(":belajar-gradle-util"))
+    implementation(project(":belajar-gradle-model"))
 ```
 
 ## Menjalankan Task untuk Modul
@@ -361,9 +363,13 @@ gradle namamodule:nama-task
 ```
 
 contoh di file :
-[belajar-gradle-model](belajar-gradle-model)
-[belajar-gradle-util](belajar-gradle-util)
-[settings.gradle.kts](settings.gradle.kts)
+- [belajar-gradle-model](belajar-gradle-model)
+- [belajar-gradle-util](belajar-gradle-util)
+- [settings.gradle.kts](settings.gradle.kts)
+- [belajar-gradle-model\src\main\kotlin\belajar\gradle\model\Product.kt](belajar-gradle-model\src\main\kotlin\belajar\gradle\model\Product.kt)
+- [belajar-gradle-util\src\main\kotlin\belajar\gradle\util\StringUtil.kt](belajar-gradle-util\src\main\kotlin\belajar\gradle\util\StringUtil.kt)
+- [src\main\kotlin\pzn\belajar\gradle\App.kt](src\main\kotlin\pzn\belajar\gradle\App.kt)
+- [build.gradle.kts](build.gradle.kts)
 
 
 

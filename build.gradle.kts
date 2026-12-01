@@ -35,6 +35,11 @@ dependencies {
 
     // gson
     implementation("com.google.code.gson:gson:2.10.1")
+
+    // add modules
+    implementation(project(":belajar-gradle-util"))
+    implementation(project(":belajar-gradle-model"))
+
 }
 
 application {
